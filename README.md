@@ -4,7 +4,7 @@
 
 Use the ten-class Galaxy10 DECaLS image dataset to compare classical classifiers on handcrafted features, a convolutional neural network (CNN) trained from scratch, and pretrained CNNs and vision transformers.
 
-**Status: data preparation, exploratory data analysis (EDA), and handcrafted feature engineering are complete; classifier training and performance evaluation have not started.** The raw file contains 17,675 images, and cleaning retains 17,655. Records, figures, and executed notebooks for the first three modules are saved in this repository.
+**Status: data preparation, exploratory data analysis (EDA), and handcrafted feature engineering are complete. Training and evaluation code for all classifiers and the H1 ablations is implemented and verified only on synthetic data ([docs/TRAINING.md](docs/TRAINING.md)); there are no results on the real data yet.** The raw file contains 17,675 images, and cleaning retains 17,655. Records, figures, and executed notebooks for the first three modules are saved in this repository.
 
 ## Research questions
 
@@ -65,6 +65,16 @@ Each image has 54 scalar/quality descriptors and 1,764 raw texture features. Imp
 - Uniform Manifold Approximation and Projection (UMAP) of training features is used only to inspect a two-dimensional distribution. Labels do not enter fitting, and the projection is not evidence of classification performance. Pretrained-representation UMAP remains pending.
 
 See [the feature record](docs/features/README.md), [fixed configuration](configs/features_v1.json), and [02_handcrafted_features.ipynb](notebooks/02_handcrafted_features.ipynb).
+
+## Training and evaluation
+
+See [docs/TRAINING.md](docs/TRAINING.md) for commands, hyperparameter grids, Kamiak job scripts and the H1 ablation design.
+
+```bash
+python train_classical.py                                            # five classical models (CPU)
+sbatch --array=1-7 scripts/kamiak/train_array.sbatch configs/deep_runs.txt   # deep models (GPU)
+sbatch scripts/kamiak/analysis.sbatch                                # occlusion, attention distance, summary
+```
 
 ## Evaluation rules
 

@@ -1,0 +1,31 @@
+# model  seed  [extra train_deep.py arguments]      one run per line; '#' lines are ignored
+# --- phase 1: one seed of every main model + the H1 ablation pair (needed for the presentation)
+cnn_scratch     0
+resnet50        0
+vit_s16         0
+convnext_t      0
+swin_t          0
+vit_s16_avg     0
+vit_s16_local3  0
+# --- phase 2: seeds 1 and 2 (mean +- std, paired t-test)
+cnn_scratch     1
+resnet50        1
+vit_s16         1
+convnext_t      1
+swin_t          1
+vit_s16_avg     1
+vit_s16_local3  1
+cnn_scratch     2
+resnet50        2
+vit_s16         2
+convnext_t      2
+swin_t          2
+vit_s16_avg     2
+vit_s16_local3  2
+# --- phase 3 (optional): size-scaling control
+resnet18        0
+vit_ti16        0
+resnet18        1
+vit_ti16        1
+resnet18        2
+vit_ti16        2

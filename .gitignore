@@ -56,3 +56,9 @@ mlruns/
 
 # Local agent instructions
 AGENTS.md
+
+# Model training artifacts (metrics/CSVs under results/ are small and may be committed)
+results/**/checkpoint.pt
+results/**/*_predictions.npz
+logs/
+.venv-models/

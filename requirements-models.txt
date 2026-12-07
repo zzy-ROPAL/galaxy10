@@ -1,0 +1,6 @@
+# Model training / evaluation (in addition to requirements-features.txt).
+# Install torch + torchvision separately with the CUDA build that matches your GPU (see scripts/kamiak/setup_env.sh).
+-r requirements-features.txt
+timm>=1.0.9
+xgboost>=2.0
+h5py>=3.10
