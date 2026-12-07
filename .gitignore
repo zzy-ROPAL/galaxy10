@@ -38,8 +38,10 @@ secrets/
 /artifacts/
 /checkpoints/
 /runs/
-/results/
 /outputs/
+# NOTE: results/ is deliberately NOT excluded wholesale. The small metric files (JSON, CSV,
+# summary tables and figures) are meant to be committed - see docs/TRAINING.md section 4.
+# The bulky artifacts are excluded by the *.pt / *.npz rules plus the explicit rules below.
 *.pt
 *.pth
 *.ckpt

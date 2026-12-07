@@ -1,0 +1,397 @@
+model,layer,class,mean_distance_patches
+vit_s16,1,Barred Spiral,5.602
+vit_s16,1,Cigar-Shaped Smooth,5.652
+vit_s16,1,Disturbed,5.627
+vit_s16,1,Edge-on with Bulge,5.636
+vit_s16,1,Edge-on without Bulge,5.628
+vit_s16,1,In-between Round Smooth,5.651
+vit_s16,1,Merging,5.593
+vit_s16,1,Round Smooth,5.632
+vit_s16,1,Unbarred Loose Spiral,5.609
+vit_s16,1,Unbarred Tight Spiral,5.569
+vit_s16,1,all,5.617
+vit_s16,2,Barred Spiral,3.786
+vit_s16,2,Cigar-Shaped Smooth,3.811
+vit_s16,2,Disturbed,3.796
+vit_s16,2,Edge-on with Bulge,3.785
+vit_s16,2,Edge-on without Bulge,3.764
+vit_s16,2,In-between Round Smooth,3.824
+vit_s16,2,Merging,3.777
+vit_s16,2,Round Smooth,3.817
+vit_s16,2,Unbarred Loose Spiral,3.782
+vit_s16,2,Unbarred Tight Spiral,3.763
+vit_s16,2,all,3.79
+vit_s16,3,Barred Spiral,3.892
+vit_s16,3,Cigar-Shaped Smooth,3.938
+vit_s16,3,Disturbed,3.909
+vit_s16,3,Edge-on with Bulge,3.904
+vit_s16,3,Edge-on without Bulge,3.908
+vit_s16,3,In-between Round Smooth,3.943
+vit_s16,3,Merging,3.887
+vit_s16,3,Round Smooth,3.911
+vit_s16,3,Unbarred Loose Spiral,3.897
+vit_s16,3,Unbarred Tight Spiral,3.874
+vit_s16,3,all,3.903
+vit_s16,4,Barred Spiral,5.202
+vit_s16,4,Cigar-Shaped Smooth,5.317
+vit_s16,4,Disturbed,5.252
+vit_s16,4,Edge-on with Bulge,5.224
+vit_s16,4,Edge-on without Bulge,5.251
+vit_s16,4,In-between Round Smooth,5.323
+vit_s16,4,Merging,5.209
+vit_s16,4,Round Smooth,5.279
+vit_s16,4,Unbarred Loose Spiral,5.21
+vit_s16,4,Unbarred Tight Spiral,5.191
+vit_s16,4,all,5.239
+vit_s16,5,Barred Spiral,5.252
+vit_s16,5,Cigar-Shaped Smooth,5.428
+vit_s16,5,Disturbed,5.333
+vit_s16,5,Edge-on with Bulge,5.314
+vit_s16,5,Edge-on without Bulge,5.376
+vit_s16,5,In-between Round Smooth,5.431
+vit_s16,5,Merging,5.279
+vit_s16,5,Round Smooth,5.393
+vit_s16,5,Unbarred Loose Spiral,5.276
+vit_s16,5,Unbarred Tight Spiral,5.292
+vit_s16,5,all,5.329
+vit_s16,6,Barred Spiral,5.682
+vit_s16,6,Cigar-Shaped Smooth,5.871
+vit_s16,6,Disturbed,5.77
+vit_s16,6,Edge-on with Bulge,5.73
+vit_s16,6,Edge-on without Bulge,5.777
+vit_s16,6,In-between Round Smooth,5.901
+vit_s16,6,Merging,5.704
+vit_s16,6,Round Smooth,5.891
+vit_s16,6,Unbarred Loose Spiral,5.711
+vit_s16,6,Unbarred Tight Spiral,5.769
+vit_s16,6,all,5.775
+vit_s16,7,Barred Spiral,6.282
+vit_s16,7,Cigar-Shaped Smooth,6.271
+vit_s16,7,Disturbed,6.257
+vit_s16,7,Edge-on with Bulge,6.164
+vit_s16,7,Edge-on without Bulge,6.292
+vit_s16,7,In-between Round Smooth,6.269
+vit_s16,7,Merging,6.176
+vit_s16,7,Round Smooth,6.455
+vit_s16,7,Unbarred Loose Spiral,6.273
+vit_s16,7,Unbarred Tight Spiral,6.397
+vit_s16,7,all,6.292
+vit_s16,8,Barred Spiral,6.104
+vit_s16,8,Cigar-Shaped Smooth,6.228
+vit_s16,8,Disturbed,6.168
+vit_s16,8,Edge-on with Bulge,6.199
+vit_s16,8,Edge-on without Bulge,6.305
+vit_s16,8,In-between Round Smooth,6.177
+vit_s16,8,Merging,6.115
+vit_s16,8,Round Smooth,6.25
+vit_s16,8,Unbarred Loose Spiral,6.132
+vit_s16,8,Unbarred Tight Spiral,6.2
+vit_s16,8,all,6.182
+vit_s16,9,Barred Spiral,6.255
+vit_s16,9,Cigar-Shaped Smooth,6.46
+vit_s16,9,Disturbed,6.347
+vit_s16,9,Edge-on with Bulge,6.294
+vit_s16,9,Edge-on without Bulge,6.413
+vit_s16,9,In-between Round Smooth,6.364
+vit_s16,9,Merging,6.298
+vit_s16,9,Round Smooth,6.517
+vit_s16,9,Unbarred Loose Spiral,6.335
+vit_s16,9,Unbarred Tight Spiral,6.373
+vit_s16,9,all,6.361
+vit_s16,10,Barred Spiral,6.03
+vit_s16,10,Cigar-Shaped Smooth,6.331
+vit_s16,10,Disturbed,6.201
+vit_s16,10,Edge-on with Bulge,6.139
+vit_s16,10,Edge-on without Bulge,6.288
+vit_s16,10,In-between Round Smooth,6.293
+vit_s16,10,Merging,6.06
+vit_s16,10,Round Smooth,6.351
+vit_s16,10,Unbarred Loose Spiral,6.117
+vit_s16,10,Unbarred Tight Spiral,6.137
+vit_s16,10,all,6.183
+vit_s16,11,Barred Spiral,6.057
+vit_s16,11,Cigar-Shaped Smooth,6.208
+vit_s16,11,Disturbed,6.115
+vit_s16,11,Edge-on with Bulge,5.963
+vit_s16,11,Edge-on without Bulge,6.129
+vit_s16,11,In-between Round Smooth,6.172
+vit_s16,11,Merging,6.006
+vit_s16,11,Round Smooth,6.214
+vit_s16,11,Unbarred Loose Spiral,6.041
+vit_s16,11,Unbarred Tight Spiral,6.069
+vit_s16,11,all,6.089
+vit_s16,12,Barred Spiral,6.282
+vit_s16,12,Cigar-Shaped Smooth,6.407
+vit_s16,12,Disturbed,6.284
+vit_s16,12,Edge-on with Bulge,6.269
+vit_s16,12,Edge-on without Bulge,6.362
+vit_s16,12,In-between Round Smooth,6.35
+vit_s16,12,Merging,6.171
+vit_s16,12,Round Smooth,6.4
+vit_s16,12,Unbarred Loose Spiral,6.297
+vit_s16,12,Unbarred Tight Spiral,6.378
+vit_s16,12,all,6.315
+vit_s16_avg,1,Barred Spiral,5.699
+vit_s16_avg,1,Cigar-Shaped Smooth,5.769
+vit_s16_avg,1,Disturbed,5.717
+vit_s16_avg,1,Edge-on with Bulge,5.75
+vit_s16_avg,1,Edge-on without Bulge,5.737
+vit_s16_avg,1,In-between Round Smooth,5.752
+vit_s16_avg,1,Merging,5.693
+vit_s16_avg,1,Round Smooth,5.723
+vit_s16_avg,1,Unbarred Loose Spiral,5.705
+vit_s16_avg,1,Unbarred Tight Spiral,5.675
+vit_s16_avg,1,all,5.717
+vit_s16_avg,2,Barred Spiral,4.242
+vit_s16_avg,2,Cigar-Shaped Smooth,4.236
+vit_s16_avg,2,Disturbed,4.271
+vit_s16_avg,2,Edge-on with Bulge,4.229
+vit_s16_avg,2,Edge-on without Bulge,4.223
+vit_s16_avg,2,In-between Round Smooth,4.279
+vit_s16_avg,2,Merging,4.239
+vit_s16_avg,2,Round Smooth,4.278
+vit_s16_avg,2,Unbarred Loose Spiral,4.253
+vit_s16_avg,2,Unbarred Tight Spiral,4.216
+vit_s16_avg,2,all,4.249
+vit_s16_avg,3,Barred Spiral,4.401
+vit_s16_avg,3,Cigar-Shaped Smooth,4.39
+vit_s16_avg,3,Disturbed,4.409
+vit_s16_avg,3,Edge-on with Bulge,4.365
+vit_s16_avg,3,Edge-on without Bulge,4.398
+vit_s16_avg,3,In-between Round Smooth,4.413
+vit_s16_avg,3,Merging,4.369
+vit_s16_avg,3,Round Smooth,4.396
+vit_s16_avg,3,Unbarred Loose Spiral,4.411
+vit_s16_avg,3,Unbarred Tight Spiral,4.38
+vit_s16_avg,3,all,4.394
+vit_s16_avg,4,Barred Spiral,5.545
+vit_s16_avg,4,Cigar-Shaped Smooth,5.64
+vit_s16_avg,4,Disturbed,5.615
+vit_s16_avg,4,Edge-on with Bulge,5.576
+vit_s16_avg,4,Edge-on without Bulge,5.625
+vit_s16_avg,4,In-between Round Smooth,5.667
+vit_s16_avg,4,Merging,5.56
+vit_s16_avg,4,Round Smooth,5.659
+vit_s16_avg,4,Unbarred Loose Spiral,5.572
+vit_s16_avg,4,Unbarred Tight Spiral,5.534
+vit_s16_avg,4,all,5.596
+vit_s16_avg,5,Barred Spiral,5.374
+vit_s16_avg,5,Cigar-Shaped Smooth,5.527
+vit_s16_avg,5,Disturbed,5.45
+vit_s16_avg,5,Edge-on with Bulge,5.435
+vit_s16_avg,5,Edge-on without Bulge,5.547
+vit_s16_avg,5,In-between Round Smooth,5.552
+vit_s16_avg,5,Merging,5.412
+vit_s16_avg,5,Round Smooth,5.562
+vit_s16_avg,5,Unbarred Loose Spiral,5.415
+vit_s16_avg,5,Unbarred Tight Spiral,5.405
+vit_s16_avg,5,all,5.464
+vit_s16_avg,6,Barred Spiral,5.777
+vit_s16_avg,6,Cigar-Shaped Smooth,5.949
+vit_s16_avg,6,Disturbed,5.878
+vit_s16_avg,6,Edge-on with Bulge,5.874
+vit_s16_avg,6,Edge-on without Bulge,5.942
+vit_s16_avg,6,In-between Round Smooth,6.024
+vit_s16_avg,6,Merging,5.849
+vit_s16_avg,6,Round Smooth,6.07
+vit_s16_avg,6,Unbarred Loose Spiral,5.832
+vit_s16_avg,6,Unbarred Tight Spiral,5.874
+vit_s16_avg,6,all,5.907
+vit_s16_avg,7,Barred Spiral,5.859
+vit_s16_avg,7,Cigar-Shaped Smooth,6.016
+vit_s16_avg,7,Disturbed,5.857
+vit_s16_avg,7,Edge-on with Bulge,5.868
+vit_s16_avg,7,Edge-on without Bulge,6.025
+vit_s16_avg,7,In-between Round Smooth,6.017
+vit_s16_avg,7,Merging,5.819
+vit_s16_avg,7,Round Smooth,6.13
+vit_s16_avg,7,Unbarred Loose Spiral,5.883
+vit_s16_avg,7,Unbarred Tight Spiral,5.999
+vit_s16_avg,7,all,5.948
+vit_s16_avg,8,Barred Spiral,5.96
+vit_s16_avg,8,Cigar-Shaped Smooth,6.215
+vit_s16_avg,8,Disturbed,6.045
+vit_s16_avg,8,Edge-on with Bulge,6.014
+vit_s16_avg,8,Edge-on without Bulge,6.241
+vit_s16_avg,8,In-between Round Smooth,6.117
+vit_s16_avg,8,Merging,5.882
+vit_s16_avg,8,Round Smooth,6.081
+vit_s16_avg,8,Unbarred Loose Spiral,6.021
+vit_s16_avg,8,Unbarred Tight Spiral,6.027
+vit_s16_avg,8,all,6.042
+vit_s16_avg,9,Barred Spiral,6.082
+vit_s16_avg,9,Cigar-Shaped Smooth,6.276
+vit_s16_avg,9,Disturbed,6.161
+vit_s16_avg,9,Edge-on with Bulge,6.119
+vit_s16_avg,9,Edge-on without Bulge,6.445
+vit_s16_avg,9,In-between Round Smooth,6.267
+vit_s16_avg,9,Merging,6.038
+vit_s16_avg,9,Round Smooth,6.245
+vit_s16_avg,9,Unbarred Loose Spiral,6.185
+vit_s16_avg,9,Unbarred Tight Spiral,6.229
+vit_s16_avg,9,all,6.195
+vit_s16_avg,10,Barred Spiral,6.2
+vit_s16_avg,10,Cigar-Shaped Smooth,6.353
+vit_s16_avg,10,Disturbed,6.217
+vit_s16_avg,10,Edge-on with Bulge,6.192
+vit_s16_avg,10,Edge-on without Bulge,6.323
+vit_s16_avg,10,In-between Round Smooth,6.228
+vit_s16_avg,10,Merging,6.043
+vit_s16_avg,10,Round Smooth,6.317
+vit_s16_avg,10,Unbarred Loose Spiral,6.155
+vit_s16_avg,10,Unbarred Tight Spiral,6.115
+vit_s16_avg,10,all,6.202
+vit_s16_avg,11,Barred Spiral,6.264
+vit_s16_avg,11,Cigar-Shaped Smooth,6.377
+vit_s16_avg,11,Disturbed,6.193
+vit_s16_avg,11,Edge-on with Bulge,6.261
+vit_s16_avg,11,Edge-on without Bulge,6.448
+vit_s16_avg,11,In-between Round Smooth,6.322
+vit_s16_avg,11,Merging,6.245
+vit_s16_avg,11,Round Smooth,6.265
+vit_s16_avg,11,Unbarred Loose Spiral,6.185
+vit_s16_avg,11,Unbarred Tight Spiral,6.134
+vit_s16_avg,11,all,6.256
+vit_s16_avg,12,Barred Spiral,6.177
+vit_s16_avg,12,Cigar-Shaped Smooth,6.458
+vit_s16_avg,12,Disturbed,6.18
+vit_s16_avg,12,Edge-on with Bulge,6.447
+vit_s16_avg,12,Edge-on without Bulge,6.198
+vit_s16_avg,12,In-between Round Smooth,6.237
+vit_s16_avg,12,Merging,6.053
+vit_s16_avg,12,Round Smooth,6.444
+vit_s16_avg,12,Unbarred Loose Spiral,6.179
+vit_s16_avg,12,Unbarred Tight Spiral,6.17
+vit_s16_avg,12,all,6.246
+vit_s16_local3,1,Barred Spiral,0.914
+vit_s16_local3,1,Cigar-Shaped Smooth,0.92
+vit_s16_local3,1,Disturbed,0.917
+vit_s16_local3,1,Edge-on with Bulge,0.911
+vit_s16_local3,1,Edge-on without Bulge,0.908
+vit_s16_local3,1,In-between Round Smooth,0.921
+vit_s16_local3,1,Merging,0.912
+vit_s16_local3,1,Round Smooth,0.921
+vit_s16_local3,1,Unbarred Loose Spiral,0.912
+vit_s16_local3,1,Unbarred Tight Spiral,0.916
+vit_s16_local3,1,all,0.915
+vit_s16_local3,2,Barred Spiral,0.93
+vit_s16_local3,2,Cigar-Shaped Smooth,0.937
+vit_s16_local3,2,Disturbed,0.933
+vit_s16_local3,2,Edge-on with Bulge,0.932
+vit_s16_local3,2,Edge-on without Bulge,0.928
+vit_s16_local3,2,In-between Round Smooth,0.937
+vit_s16_local3,2,Merging,0.93
+vit_s16_local3,2,Round Smooth,0.936
+vit_s16_local3,2,Unbarred Loose Spiral,0.929
+vit_s16_local3,2,Unbarred Tight Spiral,0.929
+vit_s16_local3,2,all,0.932
+vit_s16_local3,3,Barred Spiral,0.97
+vit_s16_local3,3,Cigar-Shaped Smooth,0.974
+vit_s16_local3,3,Disturbed,0.971
+vit_s16_local3,3,Edge-on with Bulge,0.969
+vit_s16_local3,3,Edge-on without Bulge,0.966
+vit_s16_local3,3,In-between Round Smooth,0.973
+vit_s16_local3,3,Merging,0.969
+vit_s16_local3,3,Round Smooth,0.973
+vit_s16_local3,3,Unbarred Loose Spiral,0.969
+vit_s16_local3,3,Unbarred Tight Spiral,0.97
+vit_s16_local3,3,all,0.97
+vit_s16_local3,4,Barred Spiral,1.005
+vit_s16_local3,4,Cigar-Shaped Smooth,1.006
+vit_s16_local3,4,Disturbed,1.005
+vit_s16_local3,4,Edge-on with Bulge,1.001
+vit_s16_local3,4,Edge-on without Bulge,1.005
+vit_s16_local3,4,In-between Round Smooth,1.007
+vit_s16_local3,4,Merging,1.003
+vit_s16_local3,4,Round Smooth,1.001
+vit_s16_local3,4,Unbarred Loose Spiral,1.005
+vit_s16_local3,4,Unbarred Tight Spiral,1.003
+vit_s16_local3,4,all,1.004
+vit_s16_local3,5,Barred Spiral,1.021
+vit_s16_local3,5,Cigar-Shaped Smooth,1.013
+vit_s16_local3,5,Disturbed,1.016
+vit_s16_local3,5,Edge-on with Bulge,1.014
+vit_s16_local3,5,Edge-on without Bulge,1.017
+vit_s16_local3,5,In-between Round Smooth,1.013
+vit_s16_local3,5,Merging,1.014
+vit_s16_local3,5,Round Smooth,1.009
+vit_s16_local3,5,Unbarred Loose Spiral,1.018
+vit_s16_local3,5,Unbarred Tight Spiral,1.018
+vit_s16_local3,5,all,1.015
+vit_s16_local3,6,Barred Spiral,1.061
+vit_s16_local3,6,Cigar-Shaped Smooth,1.049
+vit_s16_local3,6,Disturbed,1.049
+vit_s16_local3,6,Edge-on with Bulge,1.051
+vit_s16_local3,6,Edge-on without Bulge,1.054
+vit_s16_local3,6,In-between Round Smooth,1.044
+vit_s16_local3,6,Merging,1.049
+vit_s16_local3,6,Round Smooth,1.036
+vit_s16_local3,6,Unbarred Loose Spiral,1.052
+vit_s16_local3,6,Unbarred Tight Spiral,1.049
+vit_s16_local3,6,all,1.049
+vit_s16_local3,7,Barred Spiral,1.042
+vit_s16_local3,7,Cigar-Shaped Smooth,1.027
+vit_s16_local3,7,Disturbed,1.03
+vit_s16_local3,7,Edge-on with Bulge,1.028
+vit_s16_local3,7,Edge-on without Bulge,1.036
+vit_s16_local3,7,In-between Round Smooth,1.019
+vit_s16_local3,7,Merging,1.025
+vit_s16_local3,7,Round Smooth,1.006
+vit_s16_local3,7,Unbarred Loose Spiral,1.036
+vit_s16_local3,7,Unbarred Tight Spiral,1.029
+vit_s16_local3,7,all,1.027
+vit_s16_local3,8,Barred Spiral,1.072
+vit_s16_local3,8,Cigar-Shaped Smooth,1.054
+vit_s16_local3,8,Disturbed,1.061
+vit_s16_local3,8,Edge-on with Bulge,1.06
+vit_s16_local3,8,Edge-on without Bulge,1.063
+vit_s16_local3,8,In-between Round Smooth,1.05
+vit_s16_local3,8,Merging,1.059
+vit_s16_local3,8,Round Smooth,1.043
+vit_s16_local3,8,Unbarred Loose Spiral,1.066
+vit_s16_local3,8,Unbarred Tight Spiral,1.059
+vit_s16_local3,8,all,1.059
+vit_s16_local3,9,Barred Spiral,1.061
+vit_s16_local3,9,Cigar-Shaped Smooth,1.037
+vit_s16_local3,9,Disturbed,1.05
+vit_s16_local3,9,Edge-on with Bulge,1.048
+vit_s16_local3,9,Edge-on without Bulge,1.054
+vit_s16_local3,9,In-between Round Smooth,1.037
+vit_s16_local3,9,Merging,1.051
+vit_s16_local3,9,Round Smooth,1.032
+vit_s16_local3,9,Unbarred Loose Spiral,1.056
+vit_s16_local3,9,Unbarred Tight Spiral,1.049
+vit_s16_local3,9,all,1.048
+vit_s16_local3,10,Barred Spiral,1.058
+vit_s16_local3,10,Cigar-Shaped Smooth,1.039
+vit_s16_local3,10,Disturbed,1.052
+vit_s16_local3,10,Edge-on with Bulge,1.047
+vit_s16_local3,10,Edge-on without Bulge,1.056
+vit_s16_local3,10,In-between Round Smooth,1.047
+vit_s16_local3,10,Merging,1.057
+vit_s16_local3,10,Round Smooth,1.041
+vit_s16_local3,10,Unbarred Loose Spiral,1.056
+vit_s16_local3,10,Unbarred Tight Spiral,1.05
+vit_s16_local3,10,all,1.051
+vit_s16_local3,11,Barred Spiral,1.058
+vit_s16_local3,11,Cigar-Shaped Smooth,1.033
+vit_s16_local3,11,Disturbed,1.048
+vit_s16_local3,11,Edge-on with Bulge,1.047
+vit_s16_local3,11,Edge-on without Bulge,1.051
+vit_s16_local3,11,In-between Round Smooth,1.04
+vit_s16_local3,11,Merging,1.051
+vit_s16_local3,11,Round Smooth,1.029
+vit_s16_local3,11,Unbarred Loose Spiral,1.056
+vit_s16_local3,11,Unbarred Tight Spiral,1.044
+vit_s16_local3,11,all,1.046
+vit_s16_local3,12,Barred Spiral,0.966
+vit_s16_local3,12,Cigar-Shaped Smooth,0.944
+vit_s16_local3,12,Disturbed,0.961
+vit_s16_local3,12,Edge-on with Bulge,0.965
+vit_s16_local3,12,Edge-on without Bulge,0.971
+vit_s16_local3,12,In-between Round Smooth,0.959
+vit_s16_local3,12,Merging,0.967
+vit_s16_local3,12,Round Smooth,0.95
+vit_s16_local3,12,Unbarred Loose Spiral,0.967
+vit_s16_local3,12,Unbarred Tight Spiral,0.959
+vit_s16_local3,12,all,0.962
