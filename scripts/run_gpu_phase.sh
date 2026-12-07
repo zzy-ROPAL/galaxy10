@@ -43,7 +43,8 @@ echo
 failed=()
 for ((i = FROM; i <= TO; i++)); do
     read -r MODEL SEED EXTRA <<< "${LINES[$((i - 1))]}"
-    log="logs/deep_${MODEL}_seed${SEED}.log"
+    TAG=$(sed -n 's/.*--tag[[:space:]]\+\([A-Za-z0-9._-]\+\).*/\1/p' <<< "${EXTRA:-}")
+    log="logs/deep_${MODEL}${TAG:+_$TAG}_seed${SEED}.log"   # tagged runs never overwrite the main runs' logs
     echo "--- [$i/$TO] model=$MODEL seed=$SEED extra=${EXTRA:-none} -> $log  $(stamp) ---"
     printf '%s\t%s\t%s\t%s\tstart\n' "$(stamp)" "$i" "$MODEL" "$SEED" >> "$STATUS"
 

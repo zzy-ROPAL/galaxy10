@@ -104,3 +104,21 @@ Checkpoints and per-image predictions are ignored by Git; the metric files are s
 Every script was run end to end on a small synthetic dataset with the same HDF5 and feature schema,
 using randomly initialized weights on CPU. The local-attention unit tests pass. No result on the real
 Galaxy10 data has been produced yet.
+
+## 5. Follow-up experiments: remaining confounders of H1
+
+The first round left three alternative explanations open. `configs/extra_runs.txt` (14 GPU runs, about
+1 hour) and `analyze_extra.py` test them:
+
+| Open question | Experiment | Output in `results/summary/extra/` |
+| --- | --- | --- |
+| Were runs stopped before convergence? Several ViT runs peaked at the 20-epoch cap | Retrain the global/local ablation pair for up to 30 epochs (patience 8), 3 seeds | `ep30_models.csv`, `ep30_h1_tests.csv` |
+| Did the shared lr = 1e-4 favour one architecture? | lr ∈ {3e-5, 1e-4, 3e-4} for the four pretrained models (seed 0), best chosen on validation macro F1 | `lr_sweep.csv`, `lr_selected.csv`, `lr_sweep.png` |
+| Does global attention help on nearby, large galaxies, where outer structure spans more pixels? | Split test images into redshift tertiles and compare Disturbed/Merging recall; paired bootstrap per stratum | `redshift_strata.csv`, `redshift_tests.csv`, `redshift_strata.png` |
+
+```bash
+nohup bash scripts/run_extra.sh > logs/extra.log 2>&1 &
+```
+
+Redshift is used only to stratify the analysis; it is never a model input. Test images with a missing or
+non-positive redshift are excluded from the stratified analysis.
