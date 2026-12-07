@@ -1,0 +1,13 @@
+A,B,stratum,class,n,recall_diff,ci95_low,ci95_high,ci_excludes_zero
+vit_s16_avg,vit_s16_local3,near (z 0.002-0.057),Disturbed,67,0.0,-0.1045,0.1045,False
+vit_s16_avg,vit_s16_local3,near (z 0.002-0.057),Merging,47,0.1277,0.0426,0.234,True
+vit_s16_avg,vit_s16_local3,middle (z 0.057-0.091),Disturbed,51,-0.0196,-0.1176,0.0784,False
+vit_s16_avg,vit_s16_local3,middle (z 0.057-0.091),Merging,94,-0.0106,-0.0532,0.0319,False
+vit_s16_avg,vit_s16_local3,far (z 0.091-1.442),Disturbed,44,0.1364,0.0227,0.25,True
+vit_s16_avg,vit_s16_local3,far (z 0.091-1.442),Merging,132,0.0,-0.0455,0.0455,False
+vit_s16,resnet50,near (z 0.002-0.057),Disturbed,67,-0.0896,-0.209,0.0149,False
+vit_s16,resnet50,near (z 0.002-0.057),Merging,47,0.1064,-0.0213,0.234,False
+vit_s16,resnet50,middle (z 0.057-0.091),Disturbed,51,0.0588,-0.0784,0.1961,False
+vit_s16,resnet50,middle (z 0.057-0.091),Merging,94,0.0426,-0.0213,0.1064,False
+vit_s16,resnet50,far (z 0.091-1.442),Disturbed,44,0.1136,-0.0227,0.25,False
+vit_s16,resnet50,far (z 0.091-1.442),Merging,132,0.0682,0.0152,0.1212,True

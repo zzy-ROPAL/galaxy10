@@ -44,10 +44,10 @@
   "best_epoch": 17,
   "epochs_run": 20,
   "best_val_macro_f1": 0.8354440209910843,
-  "train_seconds": 151.27130460739136,
+  "train_seconds": 147.54345178604126,
   "test_macro_f1": 0.8128537699099964,
   "test_accuracy": 0.8333333333333334,
   "test_recall_disturbed": 0.5185185185185185,
   "test_recall_merging": 0.8768115942028986,
-  "test_inference_seconds": 0.5673601627349854
+  "test_inference_seconds": 0.5787959098815918
 }

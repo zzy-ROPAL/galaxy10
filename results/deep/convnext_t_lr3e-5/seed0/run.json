@@ -43,11 +43,11 @@
   },
   "best_epoch": 14,
   "epochs_run": 19,
-  "best_val_macro_f1": 0.8567795158790567,
-  "train_seconds": 251.2126820087433,
-  "test_macro_f1": 0.848192799337478,
-  "test_accuracy": 0.8703703703703703,
-  "test_recall_disturbed": 0.5679012345679012,
+  "best_val_macro_f1": 0.8598653821384661,
+  "train_seconds": 249.65326476097107,
+  "test_macro_f1": 0.8473715147563026,
+  "test_accuracy": 0.8699924414210128,
+  "test_recall_disturbed": 0.5493827160493827,
   "test_recall_merging": 0.9166666666666666,
-  "test_inference_seconds": 1.3193442821502686
+  "test_inference_seconds": 1.2581121921539307
 }

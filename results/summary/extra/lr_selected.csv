@@ -1,0 +1,5 @@
+model,lr,best_val_macro_f1,best_epoch,test_macro_f1,test_recall_disturbed,test_recall_merging,test_pr_auc_disturbed,test_pr_auc_merging,n_lrs_tried,selected_by
+resnet50,0.0003,0.8489,19,0.8414,0.5864,0.8768,0.5601,0.9388,3,validation macro F1
+vit_s16,0.0001,0.8491,18,0.8402,0.5247,0.913,0.5974,0.9583,3,validation macro F1
+convnext_t,0.0003,0.8712,19,0.8552,0.5988,0.9094,0.6514,0.9588,3,validation macro F1
+swin_t,0.0001,0.8552,17,0.8397,0.5432,0.9094,0.5843,0.9491,3,validation macro F1

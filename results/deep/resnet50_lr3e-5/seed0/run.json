@@ -41,13 +41,13 @@
     "numpy": "2.2.6",
     "scikit-learn": "1.6.1"
   },
-  "best_epoch": 19,
+  "best_epoch": 20,
   "epochs_run": 20,
-  "best_val_macro_f1": 0.7234907999871294,
-  "train_seconds": 300.716511964798,
-  "test_macro_f1": 0.7140345216269355,
-  "test_accuracy": 0.7346938775510204,
-  "test_recall_disturbed": 0.37037037037037035,
-  "test_recall_merging": 0.7318840579710145,
-  "test_inference_seconds": 1.4927616119384766
+  "best_val_macro_f1": 0.7156552709033533,
+  "train_seconds": 283.21204948425293,
+  "test_macro_f1": 0.7089314640743565,
+  "test_accuracy": 0.7328042328042328,
+  "test_recall_disturbed": 0.3888888888888889,
+  "test_recall_merging": 0.717391304347826,
+  "test_inference_seconds": 1.4203765392303467
 }

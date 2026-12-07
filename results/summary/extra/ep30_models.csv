@@ -1,0 +1,7 @@
+model,seed,best_epoch,epochs_run,test_macro_f1,test_recall_disturbed,test_recall_merging
+vit_s16_avg_ep30,0,21,29,0.8254,0.4568,0.8804
+vit_s16_avg_ep30,1,20,28,0.8182,0.5556,0.8768
+vit_s16_avg_ep30,2,24,30,0.8261,0.5185,0.8696
+vit_s16_local3_ep30,0,30,30,0.8239,0.4568,0.8804
+vit_s16_local3_ep30,1,23,30,0.8167,0.5802,0.8551
+vit_s16_local3_ep30,2,25,30,0.8154,0.4753,0.8551
