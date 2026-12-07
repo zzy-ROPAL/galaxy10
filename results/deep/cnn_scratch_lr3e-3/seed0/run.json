@@ -1,0 +1,53 @@
+{
+  "model": "cnn_scratch",
+  "seed": 0,
+  "tag": "lr3e-3",
+  "timm_name": null,
+  "family": "scratch CNN",
+  "attention": "none",
+  "pretrained": true,
+  "lr": 0.003,
+  "epochs_max": 40,
+  "batch_size": 64,
+  "weight_decay": 0.05,
+  "warmup_epochs": 1.0,
+  "patience": 5,
+  "img_size": 224,
+  "label_smoothing": 0.0,
+  "class_weighted": true,
+  "augmentation": "D4: random rot90 + horizontal flip",
+  "optimizer": "AdamW",
+  "schedule": "warmup+cosine",
+  "amp": "torch.bfloat16",
+  "norm_mean": [
+    0.16724112381773448,
+    0.16253751798868477,
+    0.15877643325610435
+  ],
+  "norm_std": [
+    0.1281560316687479,
+    0.11751664345705498,
+    0.11108024116619648
+  ],
+  "params_total": 2356458,
+  "params_trainable": 2356458,
+  "data_split": "metadata/data_v1 (seed 42)",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+    "timm": "1.0.31",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1"
+  },
+  "best_epoch": 35,
+  "epochs_run": 40,
+  "best_val_macro_f1": 0.8341694516428422,
+  "train_seconds": 427.6286280155182,
+  "test_macro_f1": 0.8263706352074174,
+  "test_accuracy": 0.844671201814059,
+  "test_recall_disturbed": 0.5432098765432098,
+  "test_recall_merging": 0.8478260869565217,
+  "test_inference_seconds": 0.8955411911010742
+}

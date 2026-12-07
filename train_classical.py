@@ -80,6 +80,13 @@ def model_specs(weighted, grid):
                 est.set_params(n_estimators=100)
             if k == "xgb":
                 est.set_params(n_estimators=50)
+    if grid == "extended":
+        # The 'full' search put two winners on a grid edge (svm gamma=0.003 is its lowest value,
+        # logreg C=10 its highest), so the optimum may lie outside the box. Add one step beyond
+        # each of those edges and re-select by the same training-only CV. Selection never sees
+        # validation or test rows, so this is not test-set tuning.
+        specs["svm"][1]["gamma"] = [0.001] + specs["svm"][1]["gamma"]
+        specs["logreg"][1]["C"] = specs["logreg"][1]["C"] + [100.0]
     return specs
 
 
@@ -162,7 +169,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
     ap.add_argument("--models", nargs="+", default=["logreg", "knn", "svm", "rf", "xgb"])
-    ap.add_argument("--grid", choices=["full", "fast"], default="full")
+    ap.add_argument("--grid", choices=["full", "fast", "extended"], default="full")
     ap.add_argument("--unweighted", action="store_true", help="disable class balancing (imbalance ablation)")
     ap.add_argument("--n-jobs", type=int, default=-1)
     ap.add_argument("--cv-folds", type=int, default=5)

@@ -1,0 +1,53 @@
+{
+  "model": "vit_s16",
+  "seed": 0,
+  "tag": "lr3e-5",
+  "timm_name": "deit_small_patch16_224.fb_in1k",
+  "family": "Transformer",
+  "attention": "global",
+  "pretrained": true,
+  "lr": 3e-05,
+  "epochs_max": 20,
+  "batch_size": 64,
+  "weight_decay": 0.05,
+  "warmup_epochs": 1.0,
+  "patience": 5,
+  "img_size": 224,
+  "label_smoothing": 0.0,
+  "class_weighted": true,
+  "augmentation": "D4: random rot90 + horizontal flip",
+  "optimizer": "AdamW",
+  "schedule": "warmup+cosine",
+  "amp": "torch.bfloat16",
+  "norm_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "norm_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "params_total": 21669514,
+  "params_trainable": 21669514,
+  "data_split": "metadata/data_v1 (seed 42)",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+    "timm": "1.0.31",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1"
+  },
+  "best_epoch": 15,
+  "epochs_run": 20,
+  "best_val_macro_f1": 0.8394448006168698,
+  "train_seconds": 156.39180970191956,
+  "test_macro_f1": 0.8296357350977288,
+  "test_accuracy": 0.8514739229024944,
+  "test_recall_disturbed": 0.5864197530864198,
+  "test_recall_merging": 0.9021739130434783,
+  "test_inference_seconds": 0.598259449005127
+}

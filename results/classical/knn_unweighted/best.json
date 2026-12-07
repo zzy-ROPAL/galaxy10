@@ -1,0 +1,27 @@
+{
+  "model": "knn",
+  "class_weighted": false,
+  "best_params": {
+    "n_neighbors": 15,
+    "weights": "distance"
+  },
+  "best_cv_macro_f1": 0.4686737664627982,
+  "best_cv_macro_f1_std": 0.01182415937698202,
+  "cv_folds": 5,
+  "cv_seed": 42,
+  "grid_size": 8,
+  "grid_search_seconds": 18.155611753463745,
+  "refit_seconds": 3.4062845706939697,
+  "validation_macro_f1": 0.4847095448909893,
+  "test_macro_f1": 0.4837425246167493,
+  "test_accuracy": 0.527588813303099,
+  "test_recall_disturbed": 0.16666666666666666,
+  "test_recall_merging": 0.4492753623188406,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.14.0"
+  }
+}

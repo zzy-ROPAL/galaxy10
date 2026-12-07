@@ -1,0 +1,27 @@
+{
+  "model": "svm",
+  "class_weighted": false,
+  "best_params": {
+    "C": 10.0,
+    "gamma": 0.003
+  },
+  "best_cv_macro_f1": 0.6291947411612249,
+  "best_cv_macro_f1_std": 0.010250304173903083,
+  "cv_folds": 5,
+  "cv_seed": 42,
+  "grid_size": 9,
+  "grid_search_seconds": 127.33624577522278,
+  "refit_seconds": 16.85870337486267,
+  "validation_macro_f1": 0.64053130560313,
+  "test_macro_f1": 0.6433776533678095,
+  "test_accuracy": 0.6780045351473923,
+  "test_recall_disturbed": 0.19753086419753085,
+  "test_recall_merging": 0.7536231884057971,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.14.0"
+  }
+}
