@@ -43,12 +43,11 @@ echo
 failed=()
 for ((i = FROM; i <= TO; i++)); do
     read -r MODEL SEED EXTRA <<< "${LINES[$((i - 1))]}"
-    # Tagged runs (the LR sweep) share model+seed with the main runs, so the tag has to be part
-    # of the log name or they overwrite each other and the untagged run's log. Mirrors the
-    # run directory that train_deep.py builds: <model>[_<tag>]/seed<seed>.
-    tag=""
-    [[ "${EXTRA:-}" =~ --tag[[:space:]]+([^[:space:]]+) ]] && tag="_${BASH_REMATCH[1]}"
-    log="logs/deep_${MODEL}${tag}_seed${SEED}.log"
+    # Tagged runs (the LR sweep, the ep30 pair) share model+seed with the main runs, so the tag
+    # has to be part of the log name or they overwrite each other and the untagged run's log.
+    # Mirrors the run directory train_deep.py builds: <model>[_<tag>]/seed<seed>.
+    TAG=$(sed -n 's/.*--tag[[:space:]]\+\([A-Za-z0-9._-]\+\).*/\1/p' <<< "${EXTRA:-}")
+    log="logs/deep_${MODEL}${TAG:+_$TAG}_seed${SEED}.log"
     echo "--- [$i/$TO] model=$MODEL seed=$SEED extra=${EXTRA:-none} -> $log  $(stamp) ---"
     printf '%s\t%s\t%s\t%s\tstart\n' "$(stamp)" "$i" "$MODEL" "$SEED" >> "$STATUS"
 

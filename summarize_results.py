@@ -34,6 +34,7 @@ PAIRS = [
     ("vit_s16", "swin_t", "global vs local-window attention (both Transformers)"),
     ("vit_s16_avg", "vit_s16_local3", "same ViT, global vs 3x3 local attention mask (cleanest ablation)"),
     ("vit_ti16", "resnet18", "small-size pair (size-scaling control)"),
+    ("vit_s16_avg_ep30", "vit_s16_local3_ep30", "same ViT, global vs local 3x3, trained up to 30 epochs"),
 ]
 # Categorical palette, fixed order (validated default palette from the dataviz guidance).
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
