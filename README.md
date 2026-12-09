@@ -7,6 +7,7 @@ We compare classical classifiers on handcrafted features, a CNN trained from scr
 **Status: complete.** All experiments have been run on the real data (3 seeds per deep model) and every number below comes from the files in [`results/`](results/).
 
 * 📄 **Final report (NeurIPS format):** [docs/report/Zhang_CPTS570_final_report.pdf](docs/report/Zhang_CPTS570_final_report.pdf) (LaTeX source in [docs/report/latex/](docs/report/latex/))
+* 🎤 **Presentation slides:** [docs/report/Zhang_CPTS570_slides.pptx](docs/report/Zhang_CPTS570_slides.pptx)
 * 📊 **Results + demo notebook:** [notebooks/03_results_demo.ipynb](notebooks/03_results_demo.ipynb)
 * 🔮 **Prediction demo:** [predict.py](predict.py)
 
@@ -201,7 +202,7 @@ Feature extraction processes every retained image; runtime depends on the machin
 | `data/processed/features_v1/` | Local feature matrices and fitted preprocessor |
 | `notebooks/` | Executed notebooks; [03_results_demo.ipynb](notebooks/03_results_demo.ipynb) shows all results and the prediction demo |
 | `results/` | Committed metrics: `summary/` (report tables, H1 tests, figures), `deep/<model>/seed<k>/` (per-run config, history, metrics), `classical/` |
-| `docs/report/` | Final report (PDF) and its LaTeX source |
+| `docs/report/` | Final report (PDF), presentation slides (PPTX) and the report's LaTeX source |
 | [predict.py](predict.py) | Command-line prediction demo |
 | [docs/EXPERIMENT_PLAN.md](docs/EXPERIMENT_PLAN.md) | Planned methods, metrics, targets, and open decisions |
 | [docs/ENVIRONMENT_PLAN.md](docs/ENVIRONMENT_PLAN.md) | Environment and compute plans |
