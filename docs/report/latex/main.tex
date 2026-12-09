@@ -1,0 +1,304 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2025}
+\makeatletter
+\renewcommand{\@noticestring}{CPTS 570 Machine Learning, Final Project Report, Washington State University, Fall 2026.}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{subcaption}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\newcommand{\pmsd}[1]{{\scriptsize$\pm$#1}}
+\newcommand{\sig}[1]{\textbf{#1}}
+
+\title{Handcrafted Features, CNNs and Vision Transformers\\ for Galaxy Morphology: Where Deep Models Help\\ and Whether Global Attention Matters}
+
+\author{%
+  Zhongyan Zhang\\
+  Washington State University\\
+  Pullman, WA, USA
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We compare three families of image classifiers on Galaxy10 DECaLS, a ten-class, class-imbalanced galaxy morphology benchmark: (i) classical models (logistic regression, $k$-NN, RBF SVM, random forest, XGBoost) on 118 handcrafted morphology and HOG features; (ii) convolutional networks (a CNN trained from scratch, ResNet-50, ConvNeXt-T); and (iii) vision transformers (ViT-S/16, Swin-T). All models share a cleaned, frozen stratified split, are tuned on validation data only, and deep models are repeated over three seeds. The best deep model, ConvNeXt-T, reaches a test macro F1 of $0.851\pm0.000$ against $0.665$ for the best classical model (XGBoost), a gain of $+0.19$, with the largest gains on classes defined by internal structure (barred and loose spirals, and \emph{Disturbed}, the hardest class: recall $0.59$ vs.\ $0.35$). We then test the hypothesis (H1) that \emph{global} self-attention specifically helps classes defined by spatially extended structure (\emph{Disturbed}, \emph{Merging}). A ViT beats a size-matched ResNet-50 on some of these metrics, but this advantage does not survive controlled comparisons: Swin-T does not beat ConvNeXt-T, ResNet-50 matches ViT-S when its learning rate is tuned, and an ablation that changes \emph{only} the attention scope of one ViT (global vs.\ a $3\times3$ local window) gives no significant difference on any H1 metric, although attention-distance measurements confirm that the two models really do attend at very different ranges. Our evidence therefore does not support H1: on this data set the training recipe, pretraining and model family matter more than whether attention is global.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Modern sky surveys image far more galaxies than experts can inspect. Citizen-science projects such as Galaxy Zoo \citep{lintott2008galaxyzoo,walmsley2022gzdecals} collect volunteer votes on morphology, and supervised models trained on these labels are now routinely used to classify new images \citep{dieleman2015rotation,walmsley2022gzdecals}. Galaxy10 DECaLS \citep{leung2019astronn} packages $\sim$17.7k Legacy Survey \citep{dey2019legacy} colour cutouts into ten morphology classes and is a convenient, realistic benchmark: it is small, strongly imbalanced, and two of its classes, \emph{Disturbed} and \emph{Merging}, are defined by structure that can lie far from the galaxy centre (tidal tails, asymmetric outskirts, companions).
+
+This project asks two questions.
+\textbf{RQ1:} How much do deep image models improve over carefully tuned classical models on handcrafted features, and for which classes?
+\textbf{H1:} Because global self-attention lets every image patch interact with every other patch from the first layer, we hypothesised that global-attention models would be specifically better than local models (CNNs or window attention) on the two ``extended-structure'' classes, \emph{Disturbed} and \emph{Merging}.
+
+A naive test of H1 compares a ViT with a CNN. As pointed out in feedback on our proposal, such a comparison confounds attention scope with many other factors: architecture family, pretraining recipe, model size, and optimisation hyper-parameters. Most of this report is therefore about separating these factors. Our contributions are:
+\begin{itemize}
+\item A leakage-safe benchmark of five classical models, three CNNs and two transformers on one cleaned split, with all tuning on training/validation data and three seeds per deep model (\S\ref{sec:data}--\S\ref{sec:setup}).
+\item A clean ablation of H1: the \emph{same} pretrained ViT-S/16 trained with global attention or with a $3\times3$ local attention mask, with everything else identical (\S\ref{sec:ablation}).
+\item Controls for the main confounders: learning-rate sweeps, longer training, a smaller size-matched pair, redshift strata, periphery occlusion, and attention-distance measurements (\S\ref{sec:robust}).
+\end{itemize}
+Deep models win clearly (RQ1), but H1 is not supported once the comparison is controlled.
+
+%=====================================================================
+\section{Related work}
+%=====================================================================
+
+\textbf{Galaxy morphology.} Classical approaches summarise the light profile with non-parametric statistics such as concentration--asymmetry--smoothness (CAS) \citep{conselice2003cas} and Gini/$M_{20}$ \citep{lotz2004gini}, then apply a standard classifier. Since the Galaxy Zoo Kaggle challenge, CNNs trained on volunteer labels dominate \citep{dieleman2015rotation}; Galaxy Zoo DECaLS \citep{walmsley2022gzdecals} trains Bayesian CNNs on the same survey that Galaxy10 DECaLS is drawn from.
+
+\textbf{CNNs and vision transformers.} ResNets \citep{he2016resnet} build features with local convolutions, so the receptive field grows only with depth. ViT \citep{dosovitskiy2021vit} splits an image into $16\times16$ patches and applies global self-attention in every layer; DeiT \citep{touvron2021deit} showed that ViTs can be trained on ImageNet-1k \citep{deng2009imagenet} alone. Swin \citep{liu2021swin} restricts attention to shifted local windows, and ConvNeXt \citep{liu2022convnext} modernises a pure CNN with transformer-style design choices and reaches similar accuracy. \citet{raghu2021vitcnn} found that ViTs attend both locally and globally even in early layers, which motivates H1, but also that much of the difference depends on training data scale. \citet{wightman2021resnet} showed that ResNet accuracy depends strongly on the training recipe, which motivates our learning-rate controls.
+
+\textbf{Evaluation.} For imbalanced problems, precision--recall analysis is more informative than ROC analysis \citep{saito2015prc}. For comparing two learning algorithms we follow the paired-test logic of \citet{dietterich1998tests} and use bootstrap intervals \citep{efron1993bootstrap}.
+
+%=====================================================================
+\section{Data}\label{sec:data}
+%=====================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/classes.jpg}
+  \caption{One training example per Galaxy10 DECaLS class ($256\times256$ $g,r,z$ colour cutouts). The two H1 target classes, \emph{Disturbed} and \emph{Merging}, are marked in red.}
+  \label{fig:classes}
+\end{figure}
+
+Galaxy10 DECaLS contains 17,736 colour images of $256\times256$ pixels (Figure~\ref{fig:classes}); we use the no-duplicate release (17,675 images). Before splitting we removed 20 problematic images: one blank image, 17 duplicate cutouts of the same sky position, and 2 images whose duplicates carried conflicting labels, leaving \textbf{17,655} images. We then made one stratified split with seed 42 into \textbf{train 12,359 / validation 2,650 / test 2,646} (70/15/15). The split is frozen and shared by every model. The test set was used only once per final model; all model selection used cross-validation on the training set (classical models) or the validation set (deep models).
+
+The classes are imbalanced: the largest class (\emph{Round smooth}, 2,640 images) is $7.9\times$ the smallest (\emph{Cigar-shaped smooth}, 333). The H1 classes are relatively small: the test set contains 162 \emph{Disturbed} and 276 \emph{Merging} galaxies. We therefore use macro-averaged metrics and class-weighted losses throughout.
+
+%=====================================================================
+\section{Methods}\label{sec:methods}
+%=====================================================================
+
+\subsection{Handcrafted features and classical models}
+
+For every image we compute 54 scalar descriptors and a HOG descriptor \citep{dalal2005hog}. Images are first block-averaged to $128\times128$; a target mask is obtained by thresholding a smoothed image at $2.5\times$ the robust background noise and keeping the central connected component. The scalars cover \emph{shape} (axis ratio, elongation, eccentricity, flux radii, mask area, centroid offset), \emph{colour} (channel means, standard deviations and differences in an inner and outer aperture), the \emph{light profile} (concentration $5\log_{10}(r_{80}/r_{20})$, rotational asymmetry, a smoothness proxy, Gini and $M_{20}$, adapted from \citealp{conselice2003cas,lotz2004gini}), and six quality flags. These are morphology \emph{proxies} on display images, not calibrated astronomical measurements. HOG is computed on a $64\times64$ grey image (9 orientations, $8\times8$ cells, $2\times2$ blocks; 1,764 values).
+
+Preprocessing is fitted inside every cross-validation fold: median imputation and standardisation for the scalars, and standardisation, PCA to 64 components and re-standardisation for HOG, giving \textbf{118 inputs}. We train five classical models from the course: multinomial logistic regression, $k$-NN, an RBF-kernel SVM \citep{cortes1995svm}, a random forest \citep{breiman2001rf} and XGBoost \citep{chen2016xgboost}, using scikit-learn \citep{pedregosa2011sklearn}. Hyper-parameters are chosen by 5-fold stratified grid search on the 12,359 training images, maximising macro F1; class weights are set inversely proportional to class frequency (``balanced''). The selected settings are: logistic regression $C{=}10$; $k$-NN $k{=}15$, distance-weighted; SVM $C{=}10$, $\gamma{=}0.003$; random forest maximum depth 20, 30\% of features per split, minimum leaf size 3; XGBoost 600 trees, depth 4, learning rate 0.05. The final model is refitted on all training images.
+
+\subsection{Deep models}
+
+We fine-tune four ImageNet-1k pretrained backbones from \texttt{timm} \citep{wightman2019timm}, chosen in two matched pairs of similar size: \textbf{ResNet-50} (23.5M parameters, CNN) vs.\ \textbf{ViT-S/16} (21.7M, global attention; DeiT weights), and \textbf{ConvNeXt-T} (27.8M, CNN) vs.\ \textbf{Swin-T} (27.5M, window attention). As a no-pretraining reference we also train a \textbf{scratch CNN} (2.4M parameters): five blocks of two $3\times3$ conv--BatchNorm--ReLU layers followed by $2\times2$ max-pooling, then global average pooling, dropout 0.3 and a linear layer.
+
+All deep models share one recipe: $224\times224$ input, random dihedral augmentation (rotations by multiples of $90^\circ$ and flips, which do not change galaxy morphology), AdamW \citep{loshchilov2019adamw} with learning rate $10^{-4}$ ($10^{-3}$ for the scratch CNN) and weight decay 0.05, a one-epoch linear warm-up followed by cosine decay \citep{loshchilov2017sgdr}, batch size 64, bf16 mixed precision, and class-weighted cross-entropy. We train for at most 20 epochs (40 for the scratch CNN) and keep the epoch with the best \emph{validation} macro F1, stopping early after 5 epochs without improvement. Each configuration is run with seeds 0, 1 and 2. Training took 1--6 minutes per run on one NVIDIA RTX PRO 4500 GPU.
+
+\subsection{H1 ablation: global vs.\ local attention in the same ViT}\label{sec:ablation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/mask.png}
+  \caption{Attention masks used in the H1 ablation. On the $14\times14$ patch grid, the query patch (dark) may attend to every patch (left, \emph{global}) or only to its $3\times3$ neighbourhood (right, \emph{local}). Everything else is identical.}
+  \label{fig:mask}
+\end{figure}
+
+Comparing ViT-S/16 with ResNet-50 changes many things at once. To isolate attention scope we train the \emph{same} pretrained ViT-S/16 in two versions that differ only in an attention mask (Figure~\ref{fig:mask}). In the \textbf{local} version each patch may attend only to patches within its $3\times3$ neighbourhood on the $14\times14$ patch grid (Chebyshev distance $\le 1$), in every layer. Because the class token could otherwise act as a global relay between distant patches, we isolate it in both versions: patches cannot attend to it, and the classifier reads the mean of the patch tokens instead. The \textbf{global} version uses the same isolated class token and mean pooling but no locality mask. Both start from the same weights and use the same recipe and seeds, so any difference between them is caused by attention scope alone.
+
+%=====================================================================
+\section{Experimental setup}\label{sec:setup}
+%=====================================================================
+
+\textbf{Metrics.} Our primary metric is macro F1 on the test set. We also report accuracy, balanced accuracy, macro one-vs-rest ROC-AUC and per-class recall. For the H1 classes we additionally report the \emph{area under the one-vs-rest precision--recall curve} (PR-AUC, computed as average precision): treating, e.g., \emph{Disturbed} as positive and all other classes as negative, it summarises precision against recall over all decision thresholds. Recall depends on the arg-max decision rule and on class weights; PR-AUC does not depend on any threshold and measures how well a model \emph{ranks} the positive class above the rest. Its chance level equals the class prevalence (0.061 for \emph{Disturbed}, 0.104 for \emph{Merging}).
+
+\textbf{Statistical tests.} For each pair of models A and B we compute the per-seed difference $c_k = m_A^{(k)} - m_B^{(k)}$ ($K{=}3$ seeds, paired by seed) and a paired $t$-test with $T = \bar c\sqrt{K}/s_c$ and $K{-}1$ degrees of freedom. Because three seeds give a test with little power and a fragile variance estimate, we also compute a 95\% paired bootstrap confidence interval that resamples test images (with the same resample applied to both models) and averages over seeds. We call a difference \emph{significant} only if $p<0.05$ \emph{and} the bootstrap interval excludes zero. H1 involves four metrics (recall and PR-AUC for two classes) for each comparison; we report all of them rather than selecting.
+
+\textbf{Pre-registered targets.} Our proposal set four targets: accuracy $\ge 85\%$, macro F1 $\ge 0.80$, a deep-minus-classical macro F1 gain $\ge 0.10$, and every class recall $\ge 0.60$.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+
+\subsection{RQ1: deep models vs.\ handcrafted features}
+
+\begin{table}[t]
+  \caption{Test-set results. Deep models: mean $\pm$ standard deviation over 3 seeds; classical models: one deterministic fit. ``Dist.''/``Merg.'': \emph{Disturbed}/\emph{Merging}. Best value per column in bold.}
+  \label{tab:main}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrcccccc}
+    \toprule
+    Model & Params & Macro F1 & Acc. & Macro AUC & Dist.\ rec. & Merg.\ rec. & Dist.\ PR-AUC \\
+    \midrule
+    $k$-NN               & --      & 0.484 & 0.528 & 0.872 & 0.167 & 0.449 & 0.255 \\
+    Logistic reg.  & --      & 0.612 & 0.641 & 0.924 & 0.364 & 0.703 & 0.307 \\
+    Random forest        & --      & 0.623 & 0.649 & 0.929 & 0.253 & 0.823 & 0.335 \\
+    RBF SVM              & --      & 0.642 & 0.676 & 0.936 & 0.210 & 0.750 & 0.318 \\
+    XGBoost              & --      & 0.665 & 0.690 & 0.942 & 0.352 & 0.801 & 0.382 \\
+    \midrule
+    Scratch CNN          & 2.4M  & 0.781\pmsd{.072} & 0.803 & 0.972 & 0.451 & 0.864 & 0.481 \\
+    ResNet-50            & 23.5M & 0.807\pmsd{.002} & 0.828 & 0.973 & 0.523 & 0.835 & 0.477 \\
+    ConvNeXt-T           & 27.8M & \textbf{0.851}\pmsd{.000} & \textbf{0.870} & \textbf{0.983} & \textbf{0.595} & \textbf{0.912} & \textbf{0.636} \\
+    \midrule
+    ViT-S/16             & 21.7M & 0.836\pmsd{.004} & 0.857 & 0.979 & 0.533 & 0.896 & 0.579 \\
+    Swin-T               & 27.5M & 0.837\pmsd{.003} & 0.858 & 0.981 & 0.568 & 0.901 & 0.608 \\
+    \midrule
+    ViT-S global (abl.) & 21.7M & 0.831\pmsd{.005} & 0.851 & 0.978 & 0.547 & 0.873 & 0.557 \\
+    ViT-S local $3{\times}3$ (abl.) & 21.7M & 0.828\pmsd{.004} & 0.845 & 0.978 & 0.523 & 0.867 & 0.565 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/per_class.png}
+  \caption{Test recall per class (deep models: mean of 3 seeds). \emph{Disturbed} (outlined) is the hardest class for every model.}
+  \label{fig:perclass}
+\end{figure}
+
+Table~\ref{tab:main} gives the main results. \textbf{Every deep model beats every classical model.} The best model, ConvNeXt-T, reaches macro F1 $0.851$ (accuracy 87.0\%, balanced accuracy 0.861), compared with $0.665$ for XGBoost, the best classical model: a gain of $+0.19$ macro F1. Even the small scratch CNN beats XGBoost by $+0.12$ on average. Among classical models, the tree ensembles and the SVM are close (0.62--0.67), whereas $k$-NN on 118 standardised features is clearly worse (0.48). The SVM grid search illustrates that the classical models are not simply under-tuned: the best cross-validated setting ($C{=}10$, $\gamma{=}0.003$; CV macro F1 $0.627$) already fits the training data well (training macro F1 0.88), and larger $\gamma$ or $C$ only increase overfitting.
+
+The scratch CNN has a large standard deviation because seed~0 stopped early at epoch 15 (best validation epoch 10) at a test macro F1 of 0.70, whereas seeds 1 and 2 trained for 38--40 epochs and reached 0.82. Pretrained models, by contrast, varied by less than 0.01 across seeds.
+
+Figure~\ref{fig:perclass} shows where the gain comes from. Comparing XGBoost with ConvNeXt-T, the largest recall gains are on classes defined by internal structure rather than overall shape: \emph{Barred spiral} ($0.55\to0.89$), \emph{Loose spiral} ($0.49\to0.77$), \emph{Disturbed} ($0.35\to0.59$), \emph{Tight spiral} ($0.58\to0.81$) and \emph{Cigar-shaped smooth} ($0.64\to0.87$). Classes that are well described by shape, size and concentration (\emph{Round smooth}, the two edge-on classes) gain much less. \emph{Disturbed} remains the hardest class for every model; for ConvNeXt-T, 12\% of \emph{Disturbed} galaxies are predicted as \emph{Loose spiral}, the most frequent confusion. Compared with the proposal targets, we met three of four (accuracy $87.0\%\ge85\%$; macro F1 $0.851\ge0.80$; gain $+0.19\ge0.10$) and missed the per-class recall target only on \emph{Disturbed} (0.595 vs.\ 0.60).
+
+Finally, we checked the effect of class weighting by refitting the classical models without it. Unweighted models had slightly \emph{higher} macro F1 (e.g.\ XGBoost 0.674 vs.\ 0.665; logistic regression 0.627 vs.\ 0.612) but lower \emph{Disturbed} recall (XGBoost 0.29 vs.\ 0.35; logistic regression 0.21 vs.\ 0.36). Weighting thus trades a little overall F1 for more minority-class recall, but cannot close the gap to deep models.
+
+\subsection{H1: does global attention help Disturbed and Merging?}\label{sec:h1}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/h1_forest.png}
+  \caption{Paired differences (model A $-$ model B) in test recall (left) and PR-AUC (right) for the H1 classes, with 95\% paired bootstrap intervals. Filled markers: significant ($p<0.05$ and interval excludes 0). The shaded bottom row is the clean ablation, where only attention scope differs.}
+  \label{fig:forest}
+\end{figure}
+
+\begin{table}[t]
+  \caption{H1 comparisons: mean paired difference A$-$B over 3 seeds, with paired $t$-test $p$-value. \sig{Bold}: significant ($p<0.05$ and 95\% bootstrap CI excludes 0).}
+  \label{tab:h1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llcccc}
+    \toprule
+    A $-$ B & What differs & Dist.\ recall & Dist.\ PR-AUC & Merg.\ recall & Merg.\ PR-AUC \\
+    \midrule
+    ViT-S/16 $-$ ResNet-50 & everything & $+.010$ (.44) & \sig{$+.102$ (.010)} & \sig{$+.062$ (.042)} & $+.027$ (.065) \\
+    Swin-T $-$ ConvNeXt-T & everything & $-.027$ (.59) & $-.028$ (.11) & $-.011$ (.23) & $-.008$ (.004)$^\dagger$ \\
+    ViT-S/16 $-$ Swin-T & global vs.\ window & $-.035$ (.12) & $-.029$ (.30) & $-.005$ (.38) & $+.004$ (.27) \\
+    ViT-Ti $-$ ResNet-18 & everything (small) & $+.064$ (.12) & \sig{$+.082$ (.021)} & $+.042$ (.040)$^\dagger$ & \sig{$+.035$ (.029)} \\
+    \midrule
+    Global $-$ local & \textbf{only attention} & $+.025$ (.51) & $-.007$ (.57) & $+.006$ (.78) & $+.007$ (.11) \\
+    Global $-$ local, 30 ep. & only attention & $+.006$ (.79) & $-.005$ (.49) & $+.012$ (.20) & $+.009$ (.20) \\
+    \bottomrule
+  \end{tabular}\\[2pt]
+  {\footnotesize $^\dagger$\,$p<0.05$ but the bootstrap CI includes 0, so not counted as significant.}
+\end{table}
+
+Figure~\ref{fig:forest} and Table~\ref{tab:h1} summarise the H1 tests.
+
+\textbf{The naive comparison seems to support H1.} ViT-S/16 beats the size-matched ResNet-50 in \emph{Disturbed} PR-AUC by $+0.10$ ($p=0.010$, CI $[0.03, 0.15]$) and in \emph{Merging} recall by $+0.06$ ($p=0.042$, CI $[0.03, 0.11]$). The smaller pair (ViT-Ti/16, 5.5M vs.\ ResNet-18, 11.2M) shows the same pattern.
+
+\textbf{But the advantage is not about global attention.} Three controlled comparisons disagree with H1. (1) \emph{Swin-T vs.\ ConvNeXt-T}: a transformer against a modern CNN of the same size and with the same recipe. Swin is \emph{lower} on all four metrics, none significantly. (2) \emph{ViT-S vs.\ Swin-T}: global vs.\ windowed attention. No significant difference, and ViT is lower on three of four. (3) \emph{The clean ablation}: the same ViT with global vs.\ $3\times3$ local attention. All four differences are small ($|\Delta|\le0.025$) and none is significant (e.g.\ \emph{Disturbed} recall $+0.025$, CI $[-0.03, 0.10]$; \emph{Merging} PR-AUC $+0.007$, CI $[-0.01, 0.02]$). The local model also has almost the same overall macro F1 (0.828 vs.\ 0.831), so restricting each patch to its neighbours costs little anywhere.
+
+\subsection{Is the ablation working, and is the comparison fair?}\label{sec:robust}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/attn_distance.png}
+    \caption{Mean attention distance per layer.}
+    \label{fig:attn}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.56\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/occlusion.png}
+    \caption{Recall when only a central disc is kept.}
+    \label{fig:occ}
+  \end{subfigure}
+  \caption{(a) Attention-weighted distance between query and key patches (in patch units, averaged over heads and over a class-stratified subset of 1,000 test images). (b) Test recall of \emph{Disturbed} and \emph{Merging} when everything outside a central disc of the given radius is replaced by the image's background level (mean of 3 seeds).}
+  \label{fig:attn_occ}
+\end{figure}
+
+A null result is only informative if the manipulation worked and the baselines were fair. We ran six checks.
+
+\textbf{The mask really changes what the model looks at.} For every layer we measured the attention-weighted mean distance between each query patch and the patches it attends to (Figure~\ref{fig:attn}). In the global models this distance is 3.8--6.4 patches (rising to about 6 in late layers), whereas the local model stays at 0.9--1.1 patches in every layer, as the mask requires. The global ViT-S/16 attends at a similar range for all classes (layer average: \emph{Disturbed} 5.59, \emph{Merging} 5.52, \emph{Round smooth} 5.68 patches), so it does not specifically look further for the H1 classes.
+
+\textbf{Learning rate.} A shared learning rate of $10^{-4}$ may favour some families. We swept $\{3\times10^{-5}, 10^{-4}, 3\times10^{-4}\}$ for each pretrained model (seed 0) and selected by validation macro F1. ViT-S/16 and Swin-T were best at $10^{-4}$, but ResNet-50 and ConvNeXt-T preferred $3\times10^{-4}$. At its selected learning rate ResNet-50 improved from 0.806 to \textbf{0.841} test macro F1, matching ViT-S/16 (0.840), and its \emph{Disturbed} recall rose to 0.59 (ViT-S/16: 0.52). Much of the ViT--ResNet gap in Table~\ref{tab:h1} is therefore a learning-rate effect, not an attention effect. (Swin-T's selection was unstable: a repeated run at $3\times10^{-4}$ gave a higher validation score than the run used for selection.)
+
+\textbf{Training length.} All pretrained runs selected a late epoch (14--20 of 20), so they might not have converged. Retraining the ablation pair for up to 30 epochs (with the cosine schedule stretched accordingly) made both versions slightly \emph{worse} (global 0.823, local 0.819 macro F1), and the global--local differences stayed non-significant (Table~\ref{tab:h1}, last row).
+
+\textbf{Model size.} The smaller pair (ViT-Ti vs.\ ResNet-18) gave the same direction as the larger ViT--ResNet pair, so the ViT advantage over ResNets is not an artefact of one size, but, like the larger pair, it compares different families and recipes rather than attention scope.
+
+\textbf{Redshift.} Distant galaxies appear smaller, so global context might matter only for nearby, large galaxies. We split the test set into redshift tertiles (16 images without a positive redshift were excluded) and compared global vs.\ local recall in each. Of 12 stratum comparisons, two intervals excluded zero, in opposite strata (\emph{Merging} near: $+0.13$, $n=47$; \emph{Disturbed} far: $+0.14$, $n=44$). With 12 tests at the 5\% level about one such result is expected by chance, and the two do not form a consistent pattern, so we treat them as noise.
+
+\textbf{Periphery occlusion.} If a model relies on outer structure, hiding the periphery should hurt it. We kept a central disc of radius $r$ (fraction of the half-width) and filled the rest with the image's background level (Figure~\ref{fig:occ}). All models degrade similarly on \emph{Disturbed} (e.g.\ global ViT $0.55\to0.31$, local ViT $0.52\to0.31$ at $r=0.3$); the global ViT is \emph{not} more sensitive than the local one. On \emph{Merging}, ConvNeXt-T loses the most ($0.91\to0.44$), i.e.\ the CNN, not the global ViT, relies most on the periphery. ResNet-50 is excluded: with a constant fill its BatchNorm statistics break and macro F1 collapses to $\approx0.02$ at every radius, which says nothing about attention.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+\textbf{What explains the deep vs.\ classical gap?} Handcrafted features summarise a galaxy with a few dozen global numbers and a coarse edge histogram. They capture size, colour and concentration well, so round smooth and edge-on galaxies are classified reasonably, but they lose the spatial arrangement of bars, spiral arms and faint irregular features, which is exactly where the deep models gain most. Deep models learn this arrangement directly from pixels; pretraining on ImageNet helps further, since even a small scratch CNN outperforms all classical models but remains below the pretrained models and is less stable across seeds.
+
+\textbf{Why is H1 not supported?} Three observations fit together. First, the local ViT is not as local as it looks: with a $3\times3$ window in 12 layers, information can still travel up to 12 patches, i.e.\ most of the $14\times14$ grid, through stacked layers. Second, the relevant structure in a $256\times256$ cutout centred on the galaxy is usually within a few patches of the centre, so long-range attention is rarely needed. Third, the comparisons that seemed to support H1 (ViT vs.\ ResNet) are explained by other factors: ResNet-50 catches up when its learning rate is tuned, and a modern CNN (ConvNeXt-T) is the best model overall. On this data set, pretraining, recipe and architecture family matter more than attention scope.
+
+\textbf{Limitations.} (1) Three seeds give low statistical power; our non-significant differences are small, but we cannot rule out effects below about 0.03--0.05 in recall. (2) The learning-rate sweep used one seed and three values; the main table uses a shared learning rate. (3) The test set contains only 162 \emph{Disturbed} galaxies, so per-class recall has a standard error of about 0.04. (4) Labels come from volunteer votes and \emph{Disturbed} vs.\ \emph{Loose spiral} is ambiguous even for humans. (5) Our handcrafted features are proxies computed on display images, not calibrated photometry. (6) We tested one form of locality ($3\times3$ windows); smaller windows or fewer layers might reveal an effect.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+On Galaxy10 DECaLS, deep models clearly outperform classical models on handcrafted features: the best model, ConvNeXt-T, gains $+0.19$ macro F1 over XGBoost, mostly on classes defined by irregular structure. We hypothesised that global self-attention would specifically help the extended-structure classes \emph{Disturbed} and \emph{Merging}. A naive ViT vs.\ ResNet comparison appears to support this, but controlled comparisons do not: a matched transformer does not beat a matched modern CNN, a tuned ResNet-50 matches ViT, and changing only the attention scope of the same ViT changes neither recall nor PR-AUC, even though it changes attention distance from about six patches to one. The main lesson is methodological: an apparent architecture effect can disappear once family, recipe and learning rate are controlled. Future work could test stronger locality, larger fields of view where context lies further from the centre, and pretraining on astronomical images. Code, configuration files and all result files are available at \url{https://github.com/zzy-ROPAL/galaxy10}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Additional details}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/training_curves.png}
+  \caption{Validation macro F1 per epoch for all three seeds of each main deep model. Pretrained models plateau within 20 epochs (best epoch 14--20); the scratch CNN needs up to 40 epochs, and one of its seeds was stopped early at epoch 15.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\linewidth]{figures/svm_grid.png}
+  \caption{RBF SVM grid search: 5-fold cross-validated macro F1 and training macro F1 for each $(C,\gamma)$. The selected setting is in bold.}
+  \label{fig:svm}
+\end{figure}
+
+\begin{table}[h]
+  \caption{Learning-rate sweep (seed 0). Validation / test macro F1. The learning rate was selected by validation macro F1 (bold); test values are shown only for the selected runs and the default $10^{-4}$.}
+  \label{tab:lr}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Model & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-4}$ \\
+    \midrule
+    ResNet-50  & .716 / .709 & .810 / .806 & \textbf{.849} / .841 \\
+    ViT-S/16   & .839 / .830 & \textbf{.849} / .840 & .835 / .813 \\
+    ConvNeXt-T & .860 / -- & .870 / -- & \textbf{.871} / .855 \\
+    Swin-T     & .847 / -- & \textbf{.855} / .840 & .845 / -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Software and hardware.} Python 3.12, PyTorch 2.14 (CUDA 13.0), timm 1.0.31, scikit-learn 1.6.1, XGBoost; one NVIDIA RTX PRO 4500 Blackwell GPU. Pretrained \texttt{timm} weights:
+\begin{itemize}\setlength\itemsep{0pt}
+\item ResNet-50: \texttt{resnet50.a1\_in1k}; ResNet-18: \texttt{resnet18.a1\_in1k}
+\item ViT-S/16: \texttt{deit\_small\_patch16\_224.fb\_in1k}; ViT-Ti/16: \texttt{deit\_tiny\_patch16\_224.fb\_in1k}
+\item ConvNeXt-T: \texttt{convnext\_tiny.fb\_in1k}\item Swin-T: \texttt{swin\_tiny\_patch4\_window7\_224.ms\_in1k}
+\end{itemize} Classical grid search times ranged from 13\,s (logistic regression) to 14\,min (random forest).
+
+\end{document}
