@@ -1,7 +1,5 @@
 # Galaxy Morphology Classification
 
-[中文](README.zh-CN.md)
-
 CPTS 570 Machine Learning final project (Washington State University, Fall 2026) by **Zhongyan Zhang**.
 
 We compare classical classifiers on handcrafted features, a CNN trained from scratch, and pretrained CNNs and vision transformers on the ten-class Galaxy10 DECaLS image data set, and test whether **global self-attention** specifically helps the two classes defined by extended structure, *Disturbed* and *Merging*.
