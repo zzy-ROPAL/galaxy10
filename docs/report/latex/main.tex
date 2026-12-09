@@ -27,7 +27,6 @@
 \author{%
   Zhongyan Zhang\\
   Washington State University\\
-  Pullman, WA, USA
 }
 
 \begin{document}
@@ -259,40 +258,6 @@ On Galaxy10 DECaLS, deep models clearly outperform classical models on handcraft
 \bibliography{references}
 
 \clearpage
-\appendix
-
-\section{Additional details}
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figures/training_curves.png}
-  \caption{Validation macro F1 per epoch for all three seeds of each main deep model. Pretrained models plateau within 20 epochs (best epoch 14--20); the scratch CNN needs up to 40 epochs, and one of its seeds was stopped early at epoch 15.}
-  \label{fig:curves}
-\end{figure}
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.45\linewidth]{figures/svm_grid.png}
-  \caption{RBF SVM grid search: 5-fold cross-validated macro F1 and training macro F1 for each $(C,\gamma)$. The selected setting is in bold.}
-  \label{fig:svm}
-\end{figure}
-
-\begin{table}[h]
-  \caption{Learning-rate sweep (seed 0). Validation / test macro F1. The learning rate was selected by validation macro F1 (bold); test values are shown only for the selected runs and the default $10^{-4}$.}
-  \label{tab:lr}
-  \centering
-  \small
-  \begin{tabular}{lccc}
-    \toprule
-    Model & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-4}$ \\
-    \midrule
-    ResNet-50  & .716 / .709 & .810 / .806 & \textbf{.849} / .841 \\
-    ViT-S/16   & .839 / .830 & \textbf{.849} / .840 & .835 / .813 \\
-    ConvNeXt-T & .860 / -- & .870 / -- & \textbf{.871} / .855 \\
-    Swin-T     & .847 / -- & \textbf{.855} / .840 & .845 / -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \textbf{Software and hardware.} Python 3.12, PyTorch 2.14 (CUDA 13.0), timm 1.0.31, scikit-learn 1.6.1, XGBoost; one NVIDIA RTX PRO 4500 Blackwell GPU. Pretrained \texttt{timm} weights:
 \begin{itemize}\setlength\itemsep{0pt}
